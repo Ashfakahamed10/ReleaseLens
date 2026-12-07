@@ -1,0 +1,43 @@
+# Git and GitHub workflow metadata
+.git
+.gitignore
+.github
+
+# Python bytecode and cache directories
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Local Python virtual environments
+.venv
+venv
+env
+
+# Automated testing and coverage artifacts
+tests
+.pytest_cache
+.coverage
+htmlcov
+coverage.xml
+
+# IDE and editor configuration
+.vscode
+.idea
+*.swp
+*.swo
+
+# Operating system temporary files (Windows / macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Application and debug log files
+*.log
+
+# Local secret and environment files (never send to Docker image)
+.env
+.env.*
+
+# Documentation
+README.md

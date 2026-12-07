@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ReleaseLens Enterprise CI/CD Release Assurance Platform">
+    <title>{{ dashboard.app_name }} — Enterprise CI/CD Release Assurance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Primary Sidebar Navigation">
+            <div class="sidebar-brand">
+                <a href="#overview" class="brand-link" aria-label="{{ dashboard.app_name }} Home">
+                    <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#111318" stroke="#C0C5CE" stroke-width="1.5"/>
+                        <circle cx="18" cy="18" r="8.5" stroke="#FFFFFF" stroke-width="1.75"/>
+                        <circle cx="18" cy="18" r="3.5" fill="#C0C5CE"/>
+                        <path d="M18 5.5V9.5M18 26.5V30.5M5.5 18H9.5M26.5 18H30.5" stroke="#8B929E" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-name">{{ dashboard.app_name }}</span>
+                        <span class="brand-subtitle">Release Assurance</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard Sections">
+                <p class="nav-group-label">Assurance Console</p>
+                <a href="#overview" class="nav-item is-active" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span>Executive Overview</span>
+                </a>
+                <a href="#readiness-health" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+                        <path d="M9.5 12.2l1.8 1.8 3.7-3.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Readiness &amp; Health</span>
+                </a>
+                <a href="#pipeline-stages" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="5" cy="12" r="2.5"/>
+                        <circle cx="12" cy="12" r="2.5"/>
+                        <circle cx="19" cy="12" r="2.5"/>
+                        <path d="M7.5 12h2M14.5 12h2"/>
+                    </svg>
+                    <span>CI/CD Pipeline</span>
+                </a>
+                <a href="#release-validator" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round"/>
+                    </svg>
+                    <span>Release Validator</span>
+                </a>
+                <a href="#quality-gates" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/>
+                    </svg>
+                    <span>Quality Gates</span>
+                </a>
+                <a href="#release-history" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Release History</span>
+                </a>
+                <a href="#docker-activity" class="nav-item" data-nav-link>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M3 10h18M9 4v16"/>
+                    </svg>
+                    <span>Docker &amp; Activity</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="meta-pill">
+                    <span class="meta-label">Platform Version</span>
+                    <span class="meta-value">v{{ dashboard.version }}</span>
+                </div>
+                <div class="meta-pill">
+                    <span class="meta-label">Environment</span>
+                    <span class="meta-value">{{ dashboard.environment | upper }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        id="sidebar-toggle-btn"
+                        class="icon-btn"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 class="page-title">Enterprise Release Assurance</h1>
+                        <p class="page-subtitle">Automated CI/CD Verification, Policy Gates &amp; Container Governance</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-chip status-chip-live" id="topbar-health-chip">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Flask API Ready</span>
+                    </span>
+                    <span class="status-chip status-chip-sample">
+                        {% if dashboard.is_live_github_data %}Live GitHub Data{% else %}Sample Pipeline Preview{% endif %}
+                    </span>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="notice-banner" role="note" aria-label="Data Transparency Notice">
+                    <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v4M12 16h.01" stroke-linecap="round"/>
+                    </svg>
+                    <p>{{ dashboard.data_notice }}</p>
+                </div>
+
+                <!-- 1. Executive Release Overview -->
+                <section id="overview" class="dashboard-section" aria-labelledby="overview-heading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="overview-heading" class="section-title">Executive Release Overview</h2>
+                            <p class="section-caption">High-level assurance metrics from sample pipeline state</p>
+                        </div>
+                        <span class="tag-badge">Sample Preview</span>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Target Release</span>
+                                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                                    <circle cx="7" cy="7" r="1.2"/>
+                                </svg>
+                            </div>
+                            <p class="kpi-value">{{ dashboard.summary.current_release }}</p>
+                            <p class="kpi-detail">Active candidate version</p>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Release Status</span>
+                                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <p class="kpi-value">{{ dashboard.summary.release_status }}</p>
+                            <p class="kpi-detail">
+                                {% if dashboard.summary.deployment_ready %}
+                                    Deployment ready on main
+                                {% else %}
+                                    Deployment held by policy
+                                {% endif %}
+                            </p>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Test Pass Rate</span>
+                                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <path d="M22 4L12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <p class="kpi-value">{{ dashboard.summary.test_pass_rate }}</p>
+                            <p class="kpi-detail">{{ dashboard.summary.approved_releases }} of {{ dashboard.summary.total_sample_releases }} sample runs approved</p>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Risk Indicator</span>
+                                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M12 9v4M12 17h.01"/>
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                </svg>
+                            </div>
+                            <p class="kpi-value">{{ dashboard.summary.risk_level }} Risk</p>
+                            <p class="kpi-detail">Evaluated by quality gate policy</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 2. Release Readiness & Live Application Health -->
+                <section id="readiness-health" class="dashboard-section split-grid" aria-labelledby="readiness-heading">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="readiness-heading" class="section-title">Release Readiness Policy</h2>
+                                <p class="section-caption">Main branch vs. Pull Request governance</p>
+                            </div>
+                            <span class="tag-badge tag-badge-dark">Policy Active</span>
+                        </div>
+
+                        <div class="readiness-summary">
+                            <div class="readiness-row">
+                                <span class="readiness-label">Current Candidate</span>
+                                <span class="readiness-val">{{ dashboard.summary.current_release }}</span>
+                            </div>
+                            <div class="readiness-row">
+                                <span class="readiness-label">Deployment Ready</span>
+                                <span class="readiness-val">
+                                    {% if dashboard.summary.deployment_ready %}Yes (Approved){% else %}No (Restricted){% endif %}
+                                </span>
+                            </div>
+                            <div class="readiness-row">
+                                <span class="readiness-label">Main Branch Rule</span>
+                                <span class="readiness-val">Run Pytest + Build Docker + Publish GHCR</span>
+                            </div>
+                            <div class="readiness-row">
+                                <span class="readiness-label">Pull Request Rule</span>
+                                <span class="readiness-val">Run Pytest + Validate Docker (No Publish)</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel" aria-labelledby="health-heading">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="health-heading" class="section-title">Live Flask Health Endpoint</h2>
+                                <p class="section-caption">Real-time diagnostic from <code>GET /health</code></p>
+                            </div>
+                            <button type="button" id="check-health-btn" class="btn btn-secondary">
+                                Check Live Health
+                            </button>
+                        </div>
+
+                        <div id="health-status-output" class="health-box" aria-live="polite">
+                            <div class="health-grid">
+                                <div>
+                                    <span class="health-key">Status</span>
+                                    <span id="health-state" class="health-val">Click "Check Live Health" to query</span>
+                                </div>
+                                <div>
+                                    <span class="health-key">Service</span>
+                                    <span id="health-service" class="health-val">{{ dashboard.app_name }} v{{ dashboard.version }}</span>
+                                </div>
+                                <div>
+                                    <span class="health-key">Data Source</span>
+                                    <span id="health-type" class="health-val">Live Backend Endpoint (/health)</span>
+                                </div>
+                                <div>
+                                    <span class="health-key">Last Checked (UTC)</span>
+                                    <span id="health-timestamp" class="health-val">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 3. CI/CD Pipeline Stages -->
+                <section id="pipeline-stages" class="dashboard-section panel" aria-labelledby="pipeline-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="pipeline-heading" class="section-title">CI/CD Pipeline Stages</h2>
+                            <p class="section-caption">GitHub Actions automated workflow architecture (illustrative preview)</p>
+                        </div>
+                        <span class="tag-badge">Sample Workflow</span>
+                    </div>
+
+                    <ol class="pipeline-list">
+                        {% for stage in dashboard.pipeline_stages %}
+                        <li class="pipeline-card">
+                            <div class="pipeline-step-row">
+                                <span class="step-number">0{{ stage.step }}</span>
+                                <span class="stage-pill stage-pill-{{ stage.status }}">{{ stage.status | upper }}</span>
+                            </div>
+                            <h3 class="pipeline-name">{{ stage.name }}</h3>
+                            <p class="pipeline-desc">{{ stage.description }}</p>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </section>
+
+                <!-- 4. Interactive Live Release Validator -->
+                <section id="release-validator" class="dashboard-section split-grid" aria-labelledby="validator-heading">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="validator-heading" class="section-title">Live Release Validation Simulator</h2>
+                                <p class="section-caption">Evaluates real backend rules via <code>POST /api/validate</code></p>
+                            </div>
+                            <span class="tag-badge tag-badge-dark">Live Engine</span>
+                        </div>
+
+                        <div class="preset-bar" aria-label="Quick validation scenarios">
+                            <button type="button" class="btn btn-ghost" data-preset="main-pass">Main Release</button>
+                            <button type="button" class="btn btn-ghost" data-preset="pr-pass">Pull Request</button>
+                            <button type="button" class="btn btn-ghost" data-preset="test-fail">Failed Checks</button>
+                        </div>
+
+                        <form id="release-validation-form" class="validator-form" novalidate>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="tests-passed">Automated Pytest Status</label>
+                                    <select id="tests-passed" name="tests_passed">
+                                        <option value="true" selected>Passed</option>
+                                        <option value="false">Failed</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="docker-build-passed">Docker Image Build Status</label>
+                                    <select id="docker-build-passed" name="docker_build_passed">
+                                        <option value="true" selected>Passed</option>
+                                        <option value="false">Failed</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="security-checks-passed">Security &amp; Permissions Check</label>
+                                    <select id="security-checks-passed" name="security_checks_passed">
+                                        <option value="true" selected>Passed</option>
+                                        <option value="false">Failed</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="branch-input">Target Git Branch</label>
+                                    <input
+                                        type="text"
+                                        id="branch-input"
+                                        name="branch"
+                                        value="main"
+                                        placeholder="e.g. main or feature/login"
+                                        list="branch-suggestions"
+                                        required
+                                    >
+                                    <datalist id="branch-suggestions">
+                                        <option value="main"></option>
+                                        <option value="feature/ui-polish"></option>
+                                        <option value="fix/health-endpoint"></option>
+                                    </datalist>
+                                </div>
+
+                                <div class="form-field form-field-full">
+                                    <label for="coverage-percent">Test Coverage (%)</label>
+                                    <input
+                                        type="number"
+                                        id="coverage-percent"
+                                        name="coverage_percent"
+                                        min="0"
+                                        max="100"
+                                        step="0.5"
+                                        value="94"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="validate-submit-btn" class="btn btn-primary">
+                                    Evaluate Release Readiness
+                                </button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <article id="validation-result-panel" class="panel result-panel" aria-labelledby="result-heading" aria-live="polite">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="result-heading" class="section-title">Live Validation Decision</h2>
+                                <p class="section-caption">Returned directly by Python assurance logic</p>
+                            </div>
+                            <span id="validation-status-badge" class="decision-badge">AWAITING RUN</span>
+                        </div>
+
+                        <div id="validation-error" class="form-error" role="alert" hidden></div>
+
+                        <div class="decision-metrics">
+                            <div class="decision-item">
+                                <span class="decision-label">Deployment Ready</span>
+                                <span id="validation-readiness" class="decision-value">—</span>
+                            </div>
+                            <div class="decision-item">
+                                <span class="decision-label">Publish to GHCR</span>
+                                <span id="validation-ghcr" class="decision-value">—</span>
+                            </div>
+                            <div class="decision-item">
+                                <span class="decision-label">Risk Level</span>
+                                <span id="validation-risk" class="decision-value">—</span>
+                            </div>
+                            <div class="decision-item">
+                                <span class="decision-label">Branch Evaluated</span>
+                                <span id="validation-branch" class="decision-value">—</span>
+                            </div>
+                        </div>
+
+                        <div class="reasons-block">
+                            <h3 class="reasons-title">Policy Evaluation Notes</h3>
+                            <ul id="validation-reasons" class="reasons-list">
+                                <li>Submit the validation form to inspect release eligibility and GHCR rules.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 5. Quality Gates -->
+                <section id="quality-gates" class="dashboard-section panel" aria-labelledby="gates-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="gates-heading" class="section-title">Quality Gates</h2>
+                            <p class="section-caption">Automated thresholds required before container publication</p>
+                        </div>
+                        <span class="tag-badge">5 Active Policies</span>
+                    </div>
+
+                    <div class="gates-grid">
+                        {% for gate in dashboard.quality_gates %}
+                        <article class="gate-card">
+                            <div class="gate-header">
+                                <h3 class="gate-name">{{ gate.name }}</h3>
+                                <span class="gate-state {% if gate.passed %}is-passed{% else %}is-failed{% endif %}">
+                                    {{ gate.state }}
+                                </span>
+                            </div>
+                            <p class="gate-rule">{{ gate.rule }}</p>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <!-- 6. Release History Table -->
+                <section id="release-history" class="dashboard-section panel" aria-labelledby="history-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="history-heading" class="section-title">Release History</h2>
+                            <p class="section-caption">Illustrative sample releases evaluated through ReleaseLens policy rules</p>
+                        </div>
+                        <button type="button" id="refresh-releases-btn" class="btn btn-secondary">
+                            Refresh from API
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Release ID</th>
+                                    <th scope="col">Version</th>
+                                    <th scope="col">Branch &amp; Commit</th>
+                                    <th scope="col">Test Summary</th>
+                                    <th scope="col">Coverage</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Risk</th>
+                                    <th scope="col">GHCR Artifact</th>
+                                    <th scope="col">Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="release-history-tbody">
+                                {% for release in dashboard.releases %}
+                                <tr>
+                                    <td class="mono">{{ release.release_id }}</td>
+                                    <td><strong>{{ release.version }}</strong></td>
+                                    <td>
+                                        <span class="mono">{{ release.branch }}</span>
+                                        <span class="sub-cell">{{ release.commit_sha }}</span>
+                                    </td>
+                                    <td>{{ release.test_summary }}</td>
+                                    <td>{{ release.coverage_percent }}%</td>
+                                    <td>
+                                        <span class="table-status table-status-{{ release.evaluation.status | lower | replace(' ', '-') }}">
+                                            {{ release.evaluation.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ release.evaluation.risk_level }}</td>
+                                    <td class="mono">{{ release.image_tag }}</td>
+                                    <td class="sub-cell">{{ release.timestamp }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 7. Docker Image Information & Recent Activity -->
+                <section id="docker-activity" class="dashboard-section split-grid" aria-labelledby="docker-heading">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="docker-heading" class="section-title">Docker Image Specification</h2>
+                                <p class="section-caption">Container packaging &amp; GHCR publishing blueprint</p>
+                            </div>
+                            <span class="tag-badge">Sample Spec</span>
+                        </div>
+
+                        <dl class="spec-list">
+                            <div class="spec-row">
+                                <dt>Container Registry</dt>
+                                <dd class="mono">{{ dashboard.docker_image.registry }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Image Repository</dt>
+                                <dd class="mono">{{ dashboard.docker_image.repository }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Tagging Strategy</dt>
+                                <dd class="mono">{{ dashboard.docker_image.recommended_tag }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Base Image</dt>
+                                <dd class="mono">{{ dashboard.docker_image.base_image }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Production Server</dt>
+                                <dd>{{ dashboard.docker_image.runtime_server }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Container Port</dt>
+                                <dd class="mono">{{ dashboard.docker_image.exposed_port }}</dd>
+                            </div>
+                            <div class="spec-row">
+                                <dt>Publish Policy</dt>
+                                <dd>{{ dashboard.docker_image.publish_policy }}</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="panel" aria-labelledby="activity-heading">
+                        <div class="panel-header">
+                            <div>
+                                <h2 id="activity-heading" class="section-title">Recent Activity</h2>
+                                <p class="section-caption">Illustrative workflow events</p>
+                            </div>
+                            <span class="tag-badge">Sample Log</span>
+                        </div>
+
+                        <ul class="activity-list">
+                            {% for item in dashboard.recent_activity %}
+                            <li class="activity-item activity-{{ item.category }}">
+                                <span class="activity-dot" aria-hidden="true"></span>
+                                <div class="activity-body">
+                                    <p class="activity-event">{{ item.event }}</p>
+                                    <span class="activity-time">{{ item.time }}</span>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                </section>
+            </main>
+
+            <footer class="app-footer">
+                <span>{{ dashboard.app_name }} v{{ dashboard.version }} — Enterprise CI/CD Release Assurance Platform</span>
+                <span>Live endpoints: <code>/health</code>, <code>/api/releases</code>, <code>/api/validate</code></span>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

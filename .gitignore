@@ -1,0 +1,52 @@
+# Python bytecode and cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python packaging, build, and distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# Pytest and test coverage reports
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# Environment variables, local secrets, and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets/
+
+# Editors and IDEs (preserve shared VS Code workspace files if added)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system metadata files (Windows / macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs, temporary files, and local caches
+*.log
+*.tmp
+*.temp
+.cache/
